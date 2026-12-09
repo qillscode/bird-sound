@@ -1,0 +1,92 @@
+{
+  "name": "e6_effnetatt_logmel_aug_noC",
+  "model": "effnet_att",
+  "feature": "logmel",
+  "labels": [
+    "tesia_superciliaris",
+    "lycocorax_pyrrhopterus",
+    "eudynamys_melanorhynchus",
+    "pellorneum_celebense",
+    "otus_manadensis",
+    "psilopogon_armillaris",
+    "semioptera_wallacii",
+    "alcippe_pyrrhoptera",
+    "corvus_typicus",
+    "ninox_ochracea"
+  ],
+  "audio": {
+    "sample_rate": 32000,
+    "min_source_sr": 32000,
+    "mono": true,
+    "window_sec": 5.0,
+    "hop_sec": 2.5,
+    "max_windows_per_rec": 24,
+    "n_mels": 128,
+    "fmin": 150,
+    "fmax": 14000
+  },
+  "species": [
+    {
+      "en": "Javan Tesia",
+      "gen": "Tesia",
+      "sp": "superciliaris",
+      "region": "Jawa"
+    },
+    {
+      "en": "Halmahera Paradise-crow",
+      "gen": "Lycocorax",
+      "sp": "pyrrhopterus",
+      "region": "Maluku Utara"
+    },
+    {
+      "en": "Black-billed Koel",
+      "gen": "Eudynamys",
+      "sp": "melanorhynchus",
+      "region": "Sulawesi"
+    },
+    {
+      "en": "Sulawesi Babbler",
+      "gen": "Pellorneum",
+      "sp": "celebense",
+      "region": "Sulawesi"
+    },
+    {
+      "en": "Sulawesi Scops Owl",
+      "gen": "Otus",
+      "sp": "manadensis",
+      "region": "Sulawesi"
+    },
+    {
+      "en": "Flame-fronted Barbet",
+      "gen": "Psilopogon",
+      "sp": "armillaris",
+      "region": "Jawa"
+    },
+    {
+      "en": "Standardwing",
+      "gen": "Semioptera",
+      "sp": "wallacii",
+      "region": "Maluku Utara"
+    },
+    {
+      "en": "Javan Fulvetta",
+      "gen": "Alcippe",
+      "sp": "pyrrhoptera",
+      "region": "Jawa"
+    },
+    {
+      "en": "Piping Crow",
+      "gen": "Corvus",
+      "sp": "typicus",
+      "region": "Sulawesi"
+    },
+    {
+      "en": "Ochre-bellied Boobook",
+      "gen": "Ninox",
+      "sp": "ochracea",
+      "region": "Sulawesi"
+    }
+  ],
+  "val_rec_macro_f1": 0.8145,
+  "test_rec_macro_f1": 0.7754
+}
