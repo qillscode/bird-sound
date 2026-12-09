@@ -18,10 +18,14 @@ def get_api_key() -> str:
         try:
             from google.colab import userdata
             key = userdata.get("XC_API_KEY")
-        except ImportError:
+        except Exception:
+            # Not on Colab, or running in a subprocess (!python) with no kernel
             pass
     if not key:
-        raise RuntimeError("XC_API_KEY not set (.env locally, Colab Secrets on Colab)")
+        raise RuntimeError(
+            "XC_API_KEY not set. Locally: put it in .env. On Colab: "
+            "os.environ['XC_API_KEY'] = userdata.get('XC_API_KEY') in the notebook first."
+        )
     return key
 
 
