@@ -1,0 +1,16 @@
+# Data & artefak (bisa diunduh/dibuat ulang lewat script)
+data/**
+!data/**/
+!data/**/.gitkeep
+models/**
+!models/.gitkeep
+
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
