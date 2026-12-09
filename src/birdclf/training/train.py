@@ -38,17 +38,14 @@ def _history(*hists):
     return out
 
 
-def run_experiment(name: str, exp: dict, cfg: dict, proc_dir: Path, out_dir: Path) -> dict:
-    """exp: {model, feature, augment, exclude_quality?}. Saves to out_dir/name/."""
+def fit_model(exp: dict, cfg: dict, tr: dict, va: dict):
+    """Build + train one model on arrays tr/va (dicts from load_split). -> (model, history, minutes).
+
+    Shared by the main experiments and the cross-validation, so both train identically.
+    """
     t = cfg["train"]
     keras.utils.set_random_seed(cfg["seed"])
-    out = Path(out_dir) / name
-    out.mkdir(parents=True, exist_ok=True)
-
-    tr = load_split(proc_dir, "train", exp["feature"], exp.get("exclude_quality", ()))
-    va = load_split(proc_dir, "val", exp["feature"])
-    te = load_split(proc_dir, "test", exp["feature"])
-    labels, k = tr["labels"], len(tr["labels"])
+    k = len(tr["labels"])
     input_shape = (*tr["X"].shape[1:], 1)
 
     # Normalization statistics from TRAIN only (val/test never leak into training)
@@ -78,13 +75,30 @@ def run_experiment(name: str, exp: dict, cfg: dict, proc_dir: Path, out_dir: Pat
         _compile(model, t["lr"])
     hists.append(model.fit(ds_tr, validation_data=ds_va, epochs=t["epochs"],
                            callbacks=_callbacks(t["patience"]), verbose=2))
-    train_min = (time.time() - start) / 60
+    return model, _history(*hists), (time.time() - start) / 60
+
+
+def predict_windows(model, d: dict) -> np.ndarray:
+    k = len(d["labels"])
+    return model.predict(make_dataset(d["X"], d["y"], k, batch_size=64), verbose=0)
+
+
+def run_experiment(name: str, exp: dict, cfg: dict, proc_dir: Path, out_dir: Path) -> dict:
+    """exp: {model, feature, augment, exclude_quality?}. Saves to out_dir/name/."""
+    out = Path(out_dir) / name
+    out.mkdir(parents=True, exist_ok=True)
+
+    tr = load_split(proc_dir, "train", exp["feature"], exp.get("exclude_quality", ()))
+    va = load_split(proc_dir, "val", exp["feature"])
+    te = load_split(proc_dir, "test", exp["feature"])
+    labels = tr["labels"]
+    model, history, train_min = fit_model(exp, cfg, tr, va)
 
     results = {"name": name, **exp, "train_minutes": round(train_min, 1),
-               "params": int(model.count_params()), "history": _history(*hists)}
+               "params": int(model.count_params()), "history": history}
     preds = {}
     for split, d in [("val", va), ("test", te)]:
-        probs = model.predict(make_dataset(d["X"], d["y"], k, batch_size=64), verbose=0)
+        probs = predict_windows(model, d)
         results[split] = evaluate(probs, d["y"], d["rec_id"], d["q"], labels)
         preds[f"{split}_probs"], preds[f"{split}_y"], preds[f"{split}_rec"] = probs, d["y"], d["rec_id"]
 

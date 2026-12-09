@@ -22,7 +22,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-app = ["streamlit>=1.30", "plotly"]
+app = ["streamlit>=1.46", "plotly"]
 dev = ["pytest", "jupyterlab", "ipykernel"]
 
 [tool.setuptools.packages.find]

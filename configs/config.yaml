@@ -65,3 +65,10 @@ train:
     time_mask: 32          # maks lebar mask (frame, ~0.5 s)
     n_masks: 2
     noise_std: 0.1         # Gaussian noise pada fitur ter-normalisasi
+
+# Cross-validation per perekam (notebook 03): e4 vs e5 diuji ulang di semua rekaman
+cv:
+  n_folds: 5               # fold f = test, fold f+1 = val (early stopping), sisanya train
+  n_seeds: 5000
+  min_per_fold: 2          # min rekaman per spesies per fold
+  experiments: [e4_effnetatt_logmel_aug, e5_effnetatt_pcen_aug]

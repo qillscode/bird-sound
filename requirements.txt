@@ -7,4 +7,4 @@ numpy
 pyyaml
 matplotlib
 plotly
-streamlit>=1.30
+streamlit>=1.46

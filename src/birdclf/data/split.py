@@ -65,3 +65,30 @@ def save_splits(rows: list[dict], labels, path: Path) -> None:
         w.writerow(["id", "species", "rec", "split"])
         for r, l in zip(rows, labels):
             w.writerow([r["id"], r["species"], r["rec"], l])
+
+
+def kfold_assign(rows: list[dict], k: int = 5, n_seeds: int = 5000, min_per_fold: int = 2,
+                 base_seed: int = 42) -> tuple[dict, int]:
+    """Recordist-grouped k folds for cross-validation, same random search as best_split.
+
+    Returns ({recording id: fold}, seed). Every species gets ~1/k of its recordings
+    per fold and at least min_per_fold, so each fold can score every species.
+    """
+    total = Counter(r["species"] for r in rows)
+    recordists = sorted({r["rec"] for r in rows})
+    best = (None, None, float("inf"))
+    for s in range(base_seed, base_seed + n_seeds):
+        assign = dict(zip(recordists, np.random.default_rng(s).integers(0, k, len(recordists))))
+        folds = np.array([assign[r["rec"]] for r in rows])
+        err = 0.0
+        for f in range(k):
+            counts = Counter(r["species"] for r, x in zip(rows, folds) if x == f)
+            if any(counts[sp] < min_per_fold for sp in total):
+                err = float("inf")
+                break
+            err += sum(abs(counts[sp] / n - 1 / k) for sp, n in total.items())
+        if err < best[2]:
+            best = (folds, s, err)
+    if best[0] is None:
+        raise RuntimeError("No valid fold assignment; lower k or min_per_fold")
+    return {r["id"]: int(f) for r, f in zip(rows, best[0])}, best[1]

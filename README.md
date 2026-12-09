@@ -49,6 +49,7 @@ audio lapangan yang tidak bersih. Dampaknya diukur lewat ablation
 |---|---|
 | `01_data_understanding_collection` | Pengumpulan data dari Xeno-canto (dijalankan sekali) |
 | `02_crisp_dm` | Semua fase CRISP-DM: Business Understanding → Data Understanding (EDA) → Data Preparation → Modeling → Evaluation → Deployment |
+| `03_validation_cv` | Validasi lanjutan: 5-fold cross-validation per perekam, e4 (log-mel) vs e5 (PCEN) |
 
 Dashboard Streamlit (fase Deployment) ada di `app/`.
 
@@ -87,6 +88,7 @@ Macro-F1 per rekaman (test: 50 rekaman, 7 perekam; 95% bootstrap CI).
 - **Transfer learning** memberi lompatan terbesar (+0.26 test) dan paling meyakinkan.
 - **Attention pooling** naik di val dan test, tapi CI masih tumpang tindih.
 - **PCEN** naik besar di test tapi turun di val: belum bisa disimpulkan dengan data sekecil ini.
+  Diuji ulang dengan cross-validation per perekam di notebook `03` (~400 rekaman, uji berpasangan).
 - **Kualitas C** tidak terbukti membantu dengan bobot 0.5.
 - Model dipilih dengan val, bukan test. Detail dan analisis: notebook `02_crisp_dm`, bagian 5.
 
@@ -96,6 +98,7 @@ Macro-F1 per rekaman (test: 50 rekaman, 7 perekam; 95% bootstrap CI).
 |---|---|---|
 | Download data | Colab | `notebooks/01_data_understanding_collection.ipynb` |
 | EDA → training → evaluasi → ekspor | Colab (GPU) | `notebooks/02_crisp_dm.ipynb` |
+| Cross-validation e4 vs e5 | Colab (GPU) | `notebooks/03_validation_cv.ipynb` |
 | Test unit | lokal | `pytest tests` |
 | Dashboard | Colab (sel terakhir notebook 02) atau lokal | `streamlit run app/streamlit_app.py` |
 
