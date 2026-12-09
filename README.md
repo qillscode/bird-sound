@@ -69,7 +69,26 @@ Xeno-canto API ─► audio (Drive) ─► split per perekam ─► 32 kHz mono 
 | e6 = e4 tanpa kualitas C | ablation kualitas data |
 
 Metrik utama: **macro-F1 per rekaman** dengan 95% bootstrap CI. Model dipilih dengan val,
-test hanya untuk laporan akhir. Hasil: lihat notebook `02_crisp_dm`, bagian 5.
+test hanya untuk laporan akhir.
+
+## Hasil
+
+Macro-F1 per rekaman (test: 50 rekaman, 7 perekam; 95% bootstrap CI).
+
+| Eksperimen | Val | Test | 95% CI (test) |
+|---|---|---|---|
+| e1 CNN dari nol | 0.595 | 0.476 | 0.33–0.57 |
+| e2 + augmentasi | 0.565 | 0.463 | 0.32–0.56 |
+| e3 EfficientNetV2-B0 | 0.728 | 0.727 | 0.54–0.83 |
+| e4 + attention pooling | 0.794 | 0.758 | 0.58–0.87 |
+| e5 = e4 + PCEN | 0.764 | 0.893 | 0.75–0.98 |
+| **e6 = e4 tanpa C** (terpilih, val tertinggi) | **0.815** | **0.775** | 0.60–0.89 |
+
+- **Transfer learning** memberi lompatan terbesar (+0.26 test) dan paling meyakinkan.
+- **Attention pooling** naik di val dan test, tapi CI masih tumpang tindih.
+- **PCEN** naik besar di test tapi turun di val: belum bisa disimpulkan dengan data sekecil ini.
+- **Kualitas C** tidak terbukti membantu dengan bobot 0.5.
+- Model dipilih dengan val, bukan test. Detail dan analisis: notebook `02_crisp_dm`, bagian 5.
 
 ## Menjalankan
 
