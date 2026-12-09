@@ -45,14 +45,12 @@ audio lapangan yang tidak bersih. Dampaknya diukur lewat ablation
 
 ## Struktur notebook (CRISP-DM)
 
-| Fase | Notebook |
+| Notebook | Isi |
 |---|---|
-| Business Understanding | `00_business_understanding` |
-| Data Understanding | `01_data_understanding_collection`, `02_data_understanding_eda` |
-| Data Preparation | `03_data_preparation` |
-| Modeling | `04_…`, `05_…`, `06_…` |
-| Evaluation | `07_evaluation` |
-| Deployment | `app/` (Streamlit) |
+| `01_data_understanding_collection` | Pengumpulan data dari Xeno-canto (dijalankan sekali) |
+| `02_crisp_dm` | Semua fase CRISP-DM: Business Understanding → Data Understanding (EDA) → Data Preparation → Modeling → Evaluation → Deployment |
+
+Dashboard Streamlit (fase Deployment) ada di `app/`.
 
 ## Setup lokal
 

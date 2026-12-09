@@ -13,16 +13,16 @@ seed: 42
 
 # Hasil survei tahap 2-3: >=23 rekaman A-C, >=10 perekam, audio bisa diunduh (lihat README).
 species:
-  - {en: Javan Tesia, gen: Tesia, sp: superciliaris}
-  - {en: Halmahera Paradise-crow, gen: Lycocorax, sp: pyrrhopterus}
-  - {en: Black-billed Koel, gen: Eudynamys, sp: melanorhynchus}
-  - {en: Sulawesi Babbler, gen: Pellorneum, sp: celebense}
-  - {en: Sulawesi Scops Owl, gen: Otus, sp: manadensis}
-  - {en: Flame-fronted Barbet, gen: Psilopogon, sp: armillaris}
-  - {en: Standardwing, gen: Semioptera, sp: wallacii}
-  - {en: Javan Fulvetta, gen: Alcippe, sp: pyrrhoptera}
-  - {en: Piping Crow, gen: Corvus, sp: typicus}
-  - {en: Ochre-bellied Boobook, gen: Ninox, sp: ochracea}
+  - {en: Javan Tesia, gen: Tesia, sp: superciliaris, region: Jawa}
+  - {en: Halmahera Paradise-crow, gen: Lycocorax, sp: pyrrhopterus, region: Maluku Utara}
+  - {en: Black-billed Koel, gen: Eudynamys, sp: melanorhynchus, region: Sulawesi}
+  - {en: Sulawesi Babbler, gen: Pellorneum, sp: celebense, region: Sulawesi}
+  - {en: Sulawesi Scops Owl, gen: Otus, sp: manadensis, region: Sulawesi}
+  - {en: Flame-fronted Barbet, gen: Psilopogon, sp: armillaris, region: Jawa}
+  - {en: Standardwing, gen: Semioptera, sp: wallacii, region: Maluku Utara}
+  - {en: Javan Fulvetta, gen: Alcippe, sp: pyrrhoptera, region: Jawa}
+  - {en: Piping Crow, gen: Corvus, sp: typicus, region: Sulawesi}
+  - {en: Ochre-bellied Boobook, gen: Ninox, sp: ochracea, region: Sulawesi}
 
 # Kualitas Xeno-canto yang diambil: ">D" = A, B, C.
 quality: '">D"'
