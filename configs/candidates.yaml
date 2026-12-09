@@ -1,0 +1,37 @@
+# Kandidat spesies endemik Indonesia (taksonomi IOC, sama dengan Xeno-canto).
+# Status endemik sebaiknya diverifikasi ulang (Avibase / Burung Indonesia).
+candidates:
+  # Jawa / Bali
+  - {en: Javan Kingfisher, gen: Halcyon, sp: cyanoventris}
+  - {en: Black-banded Barbet, gen: Psilopogon, sp: javensis}
+  - {en: Flame-fronted Barbet, gen: Psilopogon, sp: armillaris}
+  - {en: Brown-throated Barbet, gen: Psilopogon, sp: corvinus}
+  - {en: Javan Banded Pitta, gen: Hydrornis, sp: guajanus}
+  - {en: Rufous-fronted Laughingthrush, gen: Garrulax, sp: rufifrons}
+  - {en: Javan Fulvetta, gen: Alcippe, sp: pyrrhoptera}
+  - {en: Crescent-chested Babbler, gen: Cyanoderma, sp: melanothorax}
+  - {en: Javan Tesia, gen: Tesia, sp: superciliaris}
+  - {en: Orange-spotted Bulbul, gen: Pycnonotus, sp: bimaculatus}
+  - {en: Javan Scops Owl, gen: Otus, sp: angelinae}
+  - {en: Pygmy Bushtit, gen: Psaltria, sp: exilis}
+  - {en: Javan Hawk-Eagle, gen: Nisaetus, sp: bartelsi}
+  - {en: Bali Myna, gen: Leucopsar, sp: rothschildi}
+  # Sumatra
+  - {en: Sumatran Drongo, gen: Dicrurus, sp: sumatranus}
+  - {en: Schneider's Pitta, gen: Hydrornis, sp: schneideri}
+  - {en: Sumatran Laughingthrush, gen: Garrulax, sp: bicolor}
+  # Sulawesi
+  - {en: Knobbed Hornbill, gen: Rhyticeros, sp: cassidix}
+  - {en: Sulawesi Babbler, gen: Pellorneum, sp: celebense}
+  - {en: Piping Crow, gen: Corvus, sp: typicus}
+  - {en: Sulawesi Scops Owl, gen: Otus, sp: manadensis}
+  - {en: Ochre-bellied Boobook, gen: Ninox, sp: ochracea}
+  - {en: Yellow-billed Malkoha, gen: Rhamphococcyx, sp: calyorhynchus}
+  - {en: Black-billed Koel, gen: Eudynamys, sp: melanorhynchus}
+  - {en: Sulawesi Myna, gen: Basilornis, sp: celebensis}
+  - {en: White-necked Myna, gen: Streptocitta, sp: albicollis}
+  # Nusa Tenggara / Maluku
+  - {en: Flores Crow, gen: Corvus, sp: florensis}
+  - {en: Sumba Boobook, gen: Ninox, sp: rudolfi}
+  - {en: Standardwing, gen: Semioptera, sp: wallacii}
+  - {en: Halmahera Paradise-crow, gen: Lycocorax, sp: pyrrhopterus}

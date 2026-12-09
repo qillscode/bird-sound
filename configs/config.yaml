@@ -11,8 +11,26 @@ paths:
 
 seed: 42
 
-# Diisi di tahap 2 (pemilihan spesies).
-species: []
+# Hasil survei tahap 2-3: >=23 rekaman A-C, >=10 perekam, audio bisa diunduh (lihat README).
+species:
+  - {en: Javan Tesia, gen: Tesia, sp: superciliaris}
+  - {en: Halmahera Paradise-crow, gen: Lycocorax, sp: pyrrhopterus}
+  - {en: Black-billed Koel, gen: Eudynamys, sp: melanorhynchus}
+  - {en: Sulawesi Babbler, gen: Pellorneum, sp: celebense}
+  - {en: Sulawesi Scops Owl, gen: Otus, sp: manadensis}
+  - {en: Flame-fronted Barbet, gen: Psilopogon, sp: armillaris}
+  - {en: Standardwing, gen: Semioptera, sp: wallacii}
+  - {en: Javan Fulvetta, gen: Alcippe, sp: pyrrhoptera}
+  - {en: Piping Crow, gen: Corvus, sp: typicus}
+  - {en: Ochre-bellied Boobook, gen: Ninox, sp: ochracea}
+
+# Kualitas Xeno-canto yang diambil: ">D" = A, B, C.
+quality: '">D"'
+
+download:
+  min_duration_sec: 3     # < 1 window -> tidak berguna
+  max_duration_sec: 600   # rekaman >10 menit mendominasi kelasnya
+
 
 # Nilai sementara — ditinjau ulang di tahap 4 (EDA) dan 6 (preprocessing).
 audio:
