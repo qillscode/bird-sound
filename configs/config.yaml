@@ -43,3 +43,9 @@ audio:
   n_mels: 128
   fmin: 150               # buang rumble/angin; suara terendah ~300 Hz (Paradise-crow)
   fmax: 14000
+
+split:
+  test_frac: 0.15
+  val_frac: 0.15
+  n_seeds: 5000       # random search: kandidat penempatan perekam; dipilih yang paling dekat target
+  min_per_split: 3    # min rekaman per spesies di val & test
