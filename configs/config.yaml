@@ -32,11 +32,14 @@ download:
   max_duration_sec: 600   # rekaman >10 menit mendominasi kelasnya
 
 
-# Nilai sementara — ditinjau ulang di tahap 4 (EDA) dan 6 (preprocessing).
+# Ditetapkan dari EDA (notebook 02, bagian 2.8).
 audio:
-  sample_rate: 32000
+  sample_rate: 32000      # 400/406 rekaman >= 44.1 kHz -> downsample aman
+  min_source_sr: 32000    # 3 rekaman (8k/16k/22k) dibuang: pita atas kosong = shortcut
+  mono: true              # 345 rekaman stereo -> rata-rata kanal
   window_sec: 5.0
   hop_sec: 2.5
+  max_windows_per_rec: 24 # ~60 s; rasio window antar kelas 5.8x -> 2.6x
   n_mels: 128
-  fmin: 50
+  fmin: 150               # buang rumble/angin; suara terendah ~300 Hz (Paradise-crow)
   fmax: 14000
