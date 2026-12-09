@@ -49,3 +49,19 @@ split:
   val_frac: 0.15
   n_seeds: 5000       # random search: kandidat penempatan perekam; dipilih yang paling dekat target
   min_per_split: 3    # min rekaman per spesies di val & test
+
+# Training (tahap 7-9). Eksperimen yang dijalankan: configs/experiments.yaml
+train:
+  batch_size: 32
+  epochs: 40               # maksimum; early stopping biasanya berhenti lebih awal
+  patience: 8              # early stopping pada val macro-F1
+  lr: 0.001                # CNN dari nol / head EfficientNet saat backbone dibekukan
+  finetune_lr: 0.0001      # EfficientNet setelah backbone dibuka
+  head_epochs: 3           # epoch dengan backbone beku sebelum fine-tune
+  quality_weight: {A: 1.0, B: 1.0, C: 0.5}
+  augment:
+    mixup_alpha: 0.4
+    freq_mask: 16          # maks lebar mask (mel bin)
+    time_mask: 32          # maks lebar mask (frame, ~0.5 s)
+    n_masks: 2
+    noise_std: 0.1         # Gaussian noise pada fitur ter-normalisasi

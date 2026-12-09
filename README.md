@@ -52,6 +52,34 @@ audio lapangan yang tidak bersih. Dampaknya diukur lewat ablation
 
 Dashboard Streamlit (fase Deployment) ada di `app/`.
 
+## Pipeline
+
+```
+Xeno-canto API ─► audio (Drive) ─► split per perekam ─► 32 kHz mono ─► mel 150–14000 Hz
+   ─► window 5 s (train: 24 paling aktif/rekaman) ─► log-mel | PCEN ─► model ─► rata-rata per rekaman
+```
+
+| Eksperimen | Menguji |
+|---|---|
+| e1 CNN dari nol | baseline |
+| e2 + augmentasi (SpecAugment, mixup, noise) | efek augmentasi |
+| e3 EfficientNetV2-B0 ImageNet | efek transfer learning |
+| e4 + attention pooling (SED) | model utama: belajar *kapan* burung bersuara dari label per rekaman |
+| e5 = e4 dengan PCEN | ablation fitur (noise serangga) |
+| e6 = e4 tanpa kualitas C | ablation kualitas data |
+
+Metrik utama: **macro-F1 per rekaman** dengan 95% bootstrap CI. Model dipilih dengan val,
+test hanya untuk laporan akhir. Hasil: lihat notebook `02_crisp_dm`, bagian 5.
+
+## Menjalankan
+
+| Langkah | Di mana | Perintah |
+|---|---|---|
+| Download data | Colab | `notebooks/01_data_understanding_collection.ipynb` |
+| EDA → training → evaluasi → ekspor | Colab (GPU) | `notebooks/02_crisp_dm.ipynb` |
+| Test unit | lokal | `pytest tests` |
+| Dashboard | Colab (sel terakhir notebook 02) atau lokal | `streamlit run app/streamlit_app.py` |
+
 ## Setup lokal
 
 ```bash

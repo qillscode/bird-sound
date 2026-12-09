@@ -17,5 +17,8 @@ def load_config(path: str | Path = DEFAULT_CONFIG) -> dict:
         root = PROJECT_ROOT / root
 
     cfg["paths"] = {k: root / v for k, v in cfg["paths"].items()}
+    # models & reports sit next to data (on Drive in Colab, in the repo locally)
+    cfg["paths"]["models"] = root.parent / "models"
+    cfg["paths"]["reports"] = root.parent / "reports"
     cfg["data_root"] = root
     return cfg

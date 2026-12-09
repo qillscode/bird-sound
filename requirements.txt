@@ -1,0 +1,10 @@
+# Untuk Streamlit Community Cloud (dashboard saja; training memakai pyproject.toml di Colab).
+# Samakan versi tensorflow dengan versi di Colab saat model dilatih (dicetak di notebook bagian 4).
+tensorflow-cpu>=2.16
+librosa>=0.10
+soundfile>=0.12
+numpy
+pyyaml
+matplotlib
+plotly
+streamlit>=1.30

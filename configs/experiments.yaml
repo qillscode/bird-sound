@@ -1,0 +1,9 @@
+# Urutan eksperimen. Setiap baris menguji SATU perubahan dari baris sebelumnya,
+# supaya efek tiap keputusan bisa diukur.
+experiments:
+  e1_cnn_logmel:          {model: cnn,        feature: logmel, augment: false}  # baseline
+  e2_cnn_logmel_aug:      {model: cnn,        feature: logmel, augment: true}   # + augmentasi
+  e3_effnet_logmel_aug:   {model: effnet,     feature: logmel, augment: true}   # + transfer learning
+  e4_effnetatt_logmel_aug: {model: effnet_att, feature: logmel, augment: true}  # + attention pooling
+  e5_effnetatt_pcen_aug:  {model: effnet_att, feature: pcen,   augment: true}   # ablation: PCEN vs log-mel
+  e6_effnetatt_logmel_aug_noC: {model: effnet_att, feature: logmel, augment: true, exclude_quality: [C]}  # ablation: tanpa kualitas C

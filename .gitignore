@@ -4,6 +4,9 @@ data/**
 !data/**/.gitkeep
 models/**
 !models/.gitkeep
+# model final boleh di-commit (untuk deploy dashboard)
+!models/best/
+!models/best/**
 
 # Secrets
 .env
